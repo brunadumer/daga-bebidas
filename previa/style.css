@@ -1637,3 +1637,50 @@ h4,
         text-align: center;
     }
 }
+
+/* ========== ALTERAÇÕES DE 15/12/2026 ========== */
+/* Menos espaço entre o título/abas e os produtos */
+.vitrine-topo {
+    margin-bottom: 30px;
+}
+
+/* "Mais vendidos" com o botão "Ver todos" do lado */
+.vitrine-topo.vitrine-topo-link {
+    align-items: center;
+}
+
+@media (max-width: 640px) {
+    .vitrine-topo {
+        margin-bottom: 18px;
+        gap: 12px;
+    }
+
+    .vitrine-topo.vitrine-topo-link {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .vitrine-topo-link .btn {
+        flex-shrink: 0;
+    }
+
+    /* Abas Todas / Licores / Cachaças / Kits numa linha só */
+    .filtros {
+        flex-wrap: nowrap;
+        gap: 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 100%;
+    }
+
+    .filtros::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filtro {
+        flex-shrink: 0;
+        padding: 8px 12px;
+        letter-spacing: 0.1em;
+    }
+}
