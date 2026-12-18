@@ -23,25 +23,27 @@
    EDITÁVEL: Cada produto tem nome, tipo, categoria
    (cachaca, licor ou kit), preço no PIX, condição no
    cartão, selo opcional, foto e link da loja.
-   "listas" diz em quais vitrines ele aparece:
-   - premium: "Cachaças nobres e premium"
-   - maisvendidos: "Mais vendidos"
-   Todos aparecem em "Nossas bebidas".
+   "listas" diz em quais abas extras ele também aparece:
+   - turismo: "Turismo" (linhas regionais)
+   - collab: "Collabs"
+   - premium: "Premium"
+   As abas Licores / Cachaças / Kits usam a "categoria".
+   A ordem da lista é a ordem dos cards na vitrine.
 */
 
 const IMG = 'https://assets.sistemawbuy.com.br/arquivos/829e6bff907fc6de7a54a7629c9eeafe/produtos/';
 const LOJA = 'https://www.dagabebidas.com.br/';
 
 const produtos = [
-    { nome: 'Jambeijo – Licor do Beijo 500ml', tipo: 'Licor fino com jambu · 22% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Carro-chefe', foto: '68dff2cdbae5f/jambeijo-500-site-sem-fundo-6ad65d2819f9d_mini.jpeg', link: 'daga-bebidas-licor-fino-jambeijo-500-ml/', listas: ['maisvendidos'] },
+    { nome: 'Jambeijo – Licor do Beijo 500ml', tipo: 'Licor fino com jambu · 22% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Carro-chefe', foto: '68dff2cdbae5f/jambeijo-500-site-sem-fundo-6ad65d2819f9d_mini.jpeg', link: 'daga-bebidas-licor-fino-jambeijo-500-ml/', listas: [] },
     { nome: 'Cachaça Jequitibá 750ml', tipo: 'Envelhecida em Jequitibá · 40% vol', categoria: 'cachaca', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', selo: 'Premiada', foto: '68feb06fc4356/14-2-68febe8052cea_mini.jpg', link: 'cachaca-daga-jequitiba-40-vol-750ml/', listas: ['premium'] },
     { nome: 'Cachaça Single Barrel Carvalho Americano 750ml', tipo: 'Barril único · 40% vol', categoria: 'cachaca', pix: '194,00', cartao: 'ou 4x de R$ 50,00 sem juros', selo: 'Premium', foto: '690f56d878019/single-barrel-site-69176ee9752cc_mini.jpg', link: 'cachaca-daga-single-barrel-carvalho-americano-40-vol-750ml/', listas: ['premium'] },
-    { nome: 'Licor Leite Condensado 500ml', tipo: 'Linha Castro-PR · 20% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Linha Castro-PR', foto: '68fd50a02eabe/sem-nome-1600-x-1200-px-1600-x-1200-px-5-68fd6f0438fd9_mini.jpg', link: 'daga-bebidas-licor-fino-leite-condensado-castro-vol-20-500ml/', listas: ['maisvendidos'] },
+    { nome: 'Licor Leite Condensado 500ml', tipo: 'Linha Castro-PR · 20% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Linha Castro-PR', foto: '68fd50a02eabe/sem-nome-1600-x-1200-px-1600-x-1200-px-5-68fd6f0438fd9_mini.jpg', link: 'daga-bebidas-licor-fino-leite-condensado-castro-vol-20-500ml/', listas: ['turismo'] },
     { nome: 'Cachaça Blend Reserva Porto 750ml', tipo: 'Blend reserva · 40% vol', categoria: 'cachaca', pix: '242,50', cartao: 'ou 5x de R$ 50,00 sem juros', selo: 'Reserva', foto: '690f56d219a4a/18-69177a706367a_mini.jpg', link: 'cachaca-daga-blend-reserva-porto-40-vol-750ml/', listas: ['premium'] },
-    { nome: 'Licor Fire 750ml', tipo: 'Licor fino · 27,2% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Novidade', foto: '68dd68ef79e3c/20260313_094433-1-jpg-69bdc538f370a_mini.jpg', link: 'daga-bebidas-licor-fino-fire-27-2-vol-750ml/', listas: ['maisvendidos'] },
+    { nome: 'Licor Fire 750ml', tipo: 'Licor fino · 27,2% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Novidade', foto: '68dd68ef79e3c/20260313_094433-1-jpg-69bdc538f370a_mini.jpg', link: 'daga-bebidas-licor-fino-fire-27-2-vol-750ml/', listas: [] },
     { nome: 'Cachaça Louro Canela 750ml', tipo: 'Envelhecida em Louro Canela · 40% vol', categoria: 'cachaca', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', foto: '690f56d654517/louro-canela-6917721d75844_mini.jpg', link: 'cachaca-daga-louro-canela-40-vol-750ml/', listas: ['premium'] },
-    { nome: 'Kit MDF com 5 Cachaças 60ml', tipo: 'Madeiras brasileiras', categoria: 'kit', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', selo: 'Presente', foto: '68fd7a19efd13/12-2-photoroom-jegj33wn8i-68fff3267ba6a_mini.jpg', link: 'kit-caixa-mdf-c-5-cachaca-daga-60ml-madeiras-brasileiras/', listas: ['maisvendidos'] },
-    { nome: 'Licor Jabuticaba 750ml', tipo: 'Licor fino · 16% vol', categoria: 'licor', pix: '58,20', cartao: 'ou R$ 60,00 no cartão', foto: '68dd68f242490/sem-nome-1600-x-1200-px-1600-x-1200-px-18-68fdad8b1ae50_mini.jpg', link: 'daga-bebidas-licor-fino-jabuticaba-16-vol-750ml/', listas: ['maisvendidos'] },
+    { nome: 'Kit MDF com 5 Cachaças 60ml', tipo: 'Madeiras brasileiras', categoria: 'kit', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', selo: 'Presente', foto: '68fd7a19efd13/12-2-photoroom-jegj33wn8i-68fff3267ba6a_mini.jpg', link: 'kit-caixa-mdf-c-5-cachaca-daga-60ml-madeiras-brasileiras/', listas: [] },
+    { nome: 'Licor Jabuticaba 750ml', tipo: 'Licor fino · 16% vol', categoria: 'licor', pix: '58,20', cartao: 'ou R$ 60,00 no cartão', foto: '68dd68f242490/sem-nome-1600-x-1200-px-1600-x-1200-px-18-68fdad8b1ae50_mini.jpg', link: 'daga-bebidas-licor-fino-jabuticaba-16-vol-750ml/', listas: [] },
     { nome: 'Cachaça Amburana 750ml', tipo: 'Envelhecida em Amburana · 40% vol', categoria: 'cachaca', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', foto: '68dd494753ba4/sem-ti-tulo-14-68feaebfb34c4_mini.jpg', link: 'cachaca-daga-amburana-40-vol-750ml/', listas: ['premium'] },
     { nome: 'Cachaça Carvalho 750ml', tipo: 'Envelhecida em Carvalho · 40% vol', categoria: 'cachaca', pix: '97,00', cartao: 'ou 2x de R$ 50,00 sem juros', foto: '690f56e16dd2b/carvalho-site-69176d48c0ec3_mini.jpg', link: 'cachaca-daga-carvalho-40-vol-750ml/', listas: ['premium'] },
     { nome: 'Cachaça Clássica 750ml', tipo: 'Ideal para coquetelaria · 40% vol', categoria: 'cachaca', pix: '58,20', cartao: 'ou R$ 60,00 no cartão', selo: 'Coquetelaria', foto: '690f56ebf2946/cla-ssica-6966a0e7764fe_mini.jpg', link: 'cachaca-daga-classica-40-vol-750ml/', listas: [] },
@@ -53,7 +55,13 @@ const produtos = [
     { nome: 'Maleta Degustação Kraft com 5 Licores 60ml', tipo: 'Sabores mistos', categoria: 'kit', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', foto: '68fd79a2b8ce2/39fa5699fbef97ccc34e61af5e01b9ce-q80spkqw2a-68fec0cb74219_mini.jpg', link: 'kit-maleta-degustacao-kraft-c-5licor-daga-60ml-misto/', listas: [] },
     { nome: 'Cachaça Jequitibá 375ml', tipo: 'Envelhecida em Jequitibá · 40% vol', categoria: 'cachaca', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Premiada', foto: '68feb06dccae4/17-68febf4c16b01_mini.jpg', link: 'cachaca-daga-jequitiba-40-vol-375ml/', listas: [] },
     { nome: 'Cachaça Carvalho 375ml', tipo: 'Envelhecida em Carvalho · 40% vol', categoria: 'cachaca', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', foto: '690f56da7b78a/carvalho-375-69176e140503c_mini.jpg', link: 'cachaca-daga-carvalho-40-vol-375ml/', listas: [] },
-    { nome: 'Cachaça Louro Canela 160ml', tipo: 'Envelhecida em Louro Canela · 40% vol', categoria: 'cachaca', pix: '29,10', cartao: 'ou R$ 30,00 no cartão', foto: '68f58ce724009/louro-canela-68f8f5ea25b80_mini.jpg', link: 'cachaca-daga-louro-canela-40-vol-160ml/', listas: [] }
+    { nome: 'Cachaça Louro Canela 160ml', tipo: 'Envelhecida em Louro Canela · 40% vol', categoria: 'cachaca', pix: '29,10', cartao: 'ou R$ 30,00 no cartão', foto: '68f58ce724009/louro-canela-68f8f5ea25b80_mini.jpg', link: 'cachaca-daga-louro-canela-40-vol-160ml/', listas: [] },
+    { nome: 'Licor Amora Castro 500ml', tipo: 'Linha Castro-PR · 20% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Linha Castro-PR', foto: '68fd4afc9bfd2/sem-nome-1600-x-1200-px-1600-x-1200-px-7-68fd70ef6e0f8_mini.jpg', link: 'daga-bebidas-licor-fino-amora-castro-vol-20-500ml/', listas: ['turismo'] },
+    { nome: 'Licor Mé da Ilha 750ml', tipo: 'Araçá, limão rosa e mel · 20% vol', categoria: 'licor', pix: '61,11', cartao: 'ou R$ 63,00 no cartão', foto: '6a36ee7894aad/-dagabebidas-me-da-ilha-site-6a44067d4bc7c_mini.jpg', link: 'daga-bebidas-licor-fino-me-da-ilha-araca-limao-rosa-e-mel-vol-20-750-ml/', listas: ['turismo'] },
+    { nome: 'Cachaça Paranaense Castanheira 60ml', tipo: 'Cachaça paranaense · 39% vol', categoria: 'cachaca', pix: '19,40', cartao: 'ou R$ 20,00 no cartão', foto: '6a32e86ac6b41/castanheira-60-6ad64ffba00e2_mini.jpg', link: 'daga-cachaca-paranaense-castanheira-vol-39-60ml/', listas: ['turismo'] },
+    { nome: 'Licor Bananina 500ml', tipo: 'Licor fino de bala de banana · 20% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Collab', foto: '693c45312c5b2/bananina-500ml-697c12ac1e86b_mini.jpg', link: 'daga-bebidas-licor-fino-bala-de-banana-bananina-vol-20-500ml/', listas: ['collab'] },
+    { nome: 'Licor Caipivara 500ml', tipo: 'Licor fino exótico · 20% vol', categoria: 'licor', pix: '67,90', cartao: 'ou R$ 70,00 no cartão', selo: 'Exótico', foto: '68dd68e5e97a9/sem-nome-1600-x-1200-px-1600-x-1200-px-24-68fdb0ffbe166_mini.jpg', link: 'daga-bebidas-licor-fino-caipivara-20-vol-500ml/', listas: [] },
+    { nome: 'Dueto Café com Leite', tipo: 'Licores Café e Leite Condensado', categoria: 'kit', pix: '135,80', cartao: 'ou 2x de R$ 70,00 sem juros', selo: 'Presente', foto: '6920742a91a76/como-cafe-com-leite-69207b37bb164_mini.jpg', link: 'combo-cafe-com-leite/', listas: [] },
 ];
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -102,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
         card.target = '_blank';
         card.rel = 'noopener';
         card.dataset.categoria = produto.categoria;
+        card.dataset.listas = produto.listas.join(' ');
 
         card.innerHTML = `
             <div class="produto-imagem">
@@ -168,12 +177,26 @@ document.addEventListener('DOMContentLoaded', function() {
     /* =====================================================
        4. FILTRO DE CATEGORIAS
        =====================================================
-       As abas Todas / Cachaças / Licores / Kits escondem os
-       cards das outras categorias na vitrine "Nossas bebidas".
+       Cada aba mostra só os cards dela na vitrine "Nossas
+       bebidas". Licores / Cachaças / Kits olham a "categoria";
+       Turismo / Collabs / Premium olham as "listas".
+       Aba sem nenhum produto fica escondida.
     */
+
+    function combina(card, filtro) {
+        return filtro === 'todas'
+            || card.dataset.categoria === filtro
+            || card.dataset.listas.split(' ').includes(filtro);
+    }
 
     const filtros = document.querySelectorAll('.filtro');
     const vitrineBebidas = document.querySelector('#bebidas');
+    const cardsBebidas = vitrineBebidas.querySelectorAll('.produto-card');
+
+    filtros.forEach(botao => {
+        const temProduto = [...cardsBebidas].some(card => combina(card, botao.dataset.filtro));
+        botao.hidden = !temProduto;
+    });
 
     filtros.forEach(botao => {
         botao.addEventListener('click', function() {
@@ -186,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const trilho = vitrineBebidas.querySelector('.carrossel-trilho');
 
             trilho.querySelectorAll('.produto-card').forEach(card => {
-                card.hidden = filtro !== 'todas' && card.dataset.categoria !== filtro;
+                card.hidden = !combina(card, filtro);
             });
 
             trilho.scrollLeft = 0;

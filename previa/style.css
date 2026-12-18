@@ -1973,3 +1973,51 @@ h4,
         margin-top: 18px;
     }
 }
+
+/* =====================================================================
+   NOVA SEQUÊNCIA DA PÁGINA (17/12/2026): Início > Conheça a Daga >
+   Nossas bebidas (abas) > Fale com a Daga
+   ===================================================================== */
+
+/* A onda do topo agora encaixa no "Conheça a Daga", que fica branco */
+.hero-onda {
+    fill: var(--white);
+}
+
+.sobre {
+    background: var(--white);
+}
+
+/* Rótulo acima de cada botão do contato */
+.atendimento-rotulo {
+    display: block;
+    font-family: var(--font-label);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cobre);
+    margin-bottom: 10px;
+}
+
+/* Com 7 abas, o título fica em cima e as abas embaixo */
+#bebidas .vitrine-topo {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#bebidas .filtros {
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    #bebidas .filtros {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .atendimento-rotulo {
+        text-align: center;
+    }
+}
