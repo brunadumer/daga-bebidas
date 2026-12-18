@@ -1684,3 +1684,292 @@ h4,
         letter-spacing: 0.1em;
     }
 }
+
+/* =====================================================================
+   ALTERAÇÕES DE 17/12/2026 (pedidos da Ana)
+   ===================================================================== */
+
+/* Garrafas do topo: as três flutuam devagar, em tempos diferentes */
+.garrafa-esq {
+    animation: flutuar-esq 6s ease-in-out infinite;
+}
+
+.garrafa-dir {
+    animation: flutuar-dir 6.5s ease-in-out 0.8s infinite;
+}
+
+@keyframes flutuar-esq {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(-4deg) translateY(-8px); }
+}
+
+@keyframes flutuar-dir {
+    0%, 100% { transform: rotate(6deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .garrafa-centro,
+    .garrafa-esq,
+    .garrafa-dir {
+        animation: none;
+    }
+}
+
+/* Faixa de vantagens em bloquinhos, igual à da loja, com botão para a loja */
+.vantagens {
+    padding: 28px 0 34px;
+}
+
+.vantagens-lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    font-family: var(--font);
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.vantagens-lista .vant {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    padding: 18px 20px;
+    min-width: 0;
+}
+
+.vant-icone {
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: #f7f3ea;
+    color: var(--cobre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vantagens-lista .vant-icone {
+    font-size: inherit;
+}
+
+/* O texto de cada bloquinho (a regra antiga deixava título e detalhe lado a lado) */
+.vantagens-lista .vant > div {
+    display: block;
+    min-width: 0;
+}
+
+.vant-icone svg {
+    width: 32px;
+    height: 32px;
+}
+
+.vant strong {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--white);
+}
+
+.vant small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: #f3e6d3;
+}
+
+.vantagens-acao {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.btn-loja {
+    background: var(--white);
+    color: var(--preto);
+}
+
+.btn-loja:hover {
+    background: var(--preto);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+    .vantagens-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular e tablet: garrafas em cima, compondo o início junto com o título */
+@media (max-width: 992px) {
+    .hero {
+        min-height: 0;
+        padding: 110px 0 110px;
+    }
+
+    .hero-grid {
+        gap: 10px;
+    }
+
+    .hero-garrafas {
+        order: -1;
+        height: 300px;
+        max-width: 440px;
+    }
+
+    .hero-circulo {
+        width: 250px;
+        height: 250px;
+    }
+
+    .garrafa-centro {
+        width: 190px;
+        height: 250px;
+        bottom: 20px;
+    }
+
+    .garrafa-esq,
+    .garrafa-dir {
+        width: 140px;
+        height: 190px;
+        bottom: 10px;
+    }
+
+    .garrafa-esq {
+        left: 6%;
+    }
+
+    .garrafa-dir {
+        right: 6%;
+    }
+
+    /* Título em duas linhas: "Cultura & criatividade" / "em cada garrafa!" */
+    .hero h1 em {
+        display: block;
+    }
+
+    /* Tópicos do "Conheça a Daga" centralizados */
+    .sobre-coluna,
+    .sobre-coluna:first-child {
+        text-align: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        padding: 96px 0 96px;
+    }
+
+    .hero-garrafas {
+        height: 220px;
+    }
+
+    .hero-circulo {
+        width: 190px;
+        height: 190px;
+    }
+
+    .garrafa-centro {
+        width: 140px;
+        height: 190px;
+        bottom: 14px;
+    }
+
+    .garrafa-esq,
+    .garrafa-dir {
+        width: 104px;
+        height: 140px;
+        bottom: 6px;
+    }
+
+    .garrafa-esq {
+        left: 4%;
+    }
+
+    .garrafa-dir {
+        right: 4%;
+    }
+
+    /* Título em duas linhas: "Cultura & criatividade" / "em cada garrafa!" */
+    .hero h1 {
+        font-size: clamp(1.6rem, 8.6vw, 2.4rem);
+        margin-bottom: 0.9rem;
+    }
+
+    .hero h1 em {
+        display: block;
+    }
+
+    .hero-subtitle {
+        margin-bottom: 22px;
+    }
+
+    /* Botões lado a lado, mais compactos */
+    .hero-buttons {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        width: auto;
+        flex: 1 1 0;
+        padding: 12px 8px;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+    }
+
+    /* Vantagens: as 4 colunas continuam, com o ícone em cima do texto */
+    .vantagens {
+        padding: 20px 0 26px;
+    }
+
+    .vantagens .container {
+        padding: 0 12px;
+    }
+
+    .vantagens-lista {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        font-size: inherit;
+    }
+
+    .vantagens-lista .vant {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        border-radius: 16px;
+        padding: 12px 6px;
+    }
+
+    .vant-icone {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    .vant-icone svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .vant strong {
+        font-size: 0.72rem;
+    }
+
+    .vant small {
+        font-size: 0.64rem;
+        margin-top: 3px;
+    }
+
+    .vantagens-acao {
+        margin-top: 18px;
+    }
+}
